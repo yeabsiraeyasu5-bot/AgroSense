@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+build/
+dist/
+coverage/
+
+# Vercel local project metadata
+.vercel/
+
+# Logs and OS files
+.DS_Store
+*.log
+*.local
+
+# Environment variables (keep only .env.example in Git)
+.env
+.env.local
+.env.*
+!.env.example

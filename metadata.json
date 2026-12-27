@@ -1,0 +1,4 @@
+{
+  "name": "AgroSense",
+  "description": "AgroSense – Intelligent Crop Recommendation System. Educational agricultural technology web application connecting seven soil and climate inputs to an external Flask Random Forest API and Supabase crop database."
+}
