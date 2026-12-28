@@ -55,22 +55,27 @@ def predict():
                 "error": "Inputs must contain finite numbers."
             }), 400
 
-        N, P, K, temperature, humidity, ph, rainfall = values
+               # Validate inputs against the training dataset boundaries.
+        input_ranges = {
+            "N": (0, 140, "Nitrogen"),
+            "P": (5, 145, "Phosphorus"),
+            "K": (5, 205, "Potassium"),
+            "temperature": (8.825674745, 43.67549305, "Temperature"),
+            "humidity": (14.25803981, 99.98187601, "Humidity"),
+            "ph": (3.504752314, 9.93509073, "Soil pH"),
+            "rainfall": (20.21126747, 298.5601175, "Rainfall")
+        }
 
-        if N < 0 or P < 0 or K < 0 or rainfall < 0:
-            return jsonify({
-                "error": "N, P, K and rainfall cannot be negative."
-            }), 400
+        for feature, (minimum, maximum, label) in input_ranges.items():
+            value = data[feature]
 
-        if not 0 <= humidity <= 100:
-            return jsonify({
-                "error": "Humidity must be between 0 and 100."
-            }), 400
-
-        if not 0 <= ph <= 14:
-            return jsonify({
-                "error": "pH must be between 0 and 14."
-            }), 400
+            if not minimum <= float(value) <= maximum:
+                return jsonify({
+                    "error": (
+                        f"{label} must be within the accepted range "
+                        f"of {minimum:g} to {maximum:g}."
+                    )
+                }), 400
 
         input_data = pd.DataFrame(
             [values],
