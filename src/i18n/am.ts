@@ -202,7 +202,23 @@ export const am: TranslationSchema = {
     architectureNoteTitle: 'ሞዴሉን ከሰብል መግለጫዎች ለምን እንለያለን?',
     architectureNoteBody:
       'ሞዴሉን በFlask ውስጥ እና ትምህርታዊ የሰብል መረጃዎችን በSupabase ውስጥ ማስቀመጥ የግብርና ጽሑፎችንና ምስሎችን ሞዴሉን እንደገና ሳያሰለጥኑ ለማዘመን ያስችላል።',
-  },
+      scoreExplanation: {
+  title: 'የትንበያ ውጤቶችን መረዳት',
+  subtitle:
+    'እያንዳንዱ ውጤት ሞዴሉ አንድን ሰብል ከሌሎች ሰብሎች ጋር ሲያነጻጽር ምን ያህል ከፍ ብሎ እንደመደበው ያሳያል።',
+  highTitle: '80% ወይም ከዚያ በላይ',
+  highDescription:
+    'ሞዴሉ ይህንን ሰብል ከሌሎቹ አማራጮች ይልቅ በከፍተኛ ደረጃ እንደመረጠው ያመለክታል።',
+  mediumTitle: '50% አካባቢ',
+  mediumDescription:
+    'ሞዴሉ ለዚህ ሰብል መካከለኛ ውጤት ሰጥቷል፤ ስለዚህ ምርጫው በጣም ግልጽ አይደለም።',
+  lowTitle: 'ከ50% በታች',
+  lowDescription:
+    'ከሌሎች የተመከሩ ሰብሎች ጋር ሲነጻጸር ዝቅተኛ ውጤት ነው።',
+  disclaimer:
+    'እነዚህ ውጤቶች በማሽን መማር ሞዴሉ የሚመነጩ ናቸው። የሰብል ስኬትን በሳይንሳዊ መንገድ የተረጋገጠ ዕድል አያመለክቱም፣ የተሳካ ምርትንም አያረጋግጡም። ትክክለኛው ውጤት በአካባቢያዊ አፈር፣ የአየር ንብረት፣ የውሃ አቅርቦትና የእርሻ አሠራር ላይ ይመረኮዛል።',
+},
+    },
   about: {
     sectionTitle: 'ስለ AgroSense',
     sectionSubtitle:

@@ -202,6 +202,22 @@ export const om: TranslationSchema = {
     architectureNoteTitle: 'Maaliif moodeelii ML ibsa midhaanii irraa addaan baasna?',
     architectureNoteBody:
       'Moodeelicha Flask keessatti eeguu fi ibsa midhaanii Supabase keessatti kuusuun barreeffamaa fi suuraalee osoo moodeelicha irra deebi’ee hin leenjisin haaromsuuf gargaara.',
+      scoreExplanation: {
+  title: 'Bu’aa Tilmaamaa Hubachuu',
+  subtitle:
+    'Bu’aan tokkoon tokkoon isaa akkaataa moodeelli midhaan tokko midhaan filannoo biroo waliin madaalee sadarkaa itti kenne agarsiisa.',
+  highTitle: '80% ykn isaa ol',
+  highDescription:
+    'Moodeelli midhaan kana filannoowwan biroo caalaa sadarkaa olaanaa akka kenne agarsiisa.',
+  mediumTitle: 'Naannoo 50%',
+  mediumDescription:
+    'Moodeelli midhaan kanaaf bu’aa giddugaleessaa kenneera; filannoon isaa baay’ee murtaa’aa miti.',
+  lowTitle: '50% gadi',
+  lowDescription:
+    'Midhaan biroo yaadame waliin yoo madaalamu bu’aa gadi aanaa agarsiisa.',
+  disclaimer:
+    'Bu’aawwan kun moodeela barumsa maashiniitiin kan uumamanidha. Carraa milkaa’ina oomishaa kan saayinsiin mirkanaa’e miti; akkasumas oomisha gaarii akka argattu hin mirkaneessan. Bu’aan dhugaan haala biyyee naannoo, qilleensa, argama bishaanii fi mala qonnaa irratti hundaa’a.',
+},
   },
   about: {
     sectionTitle: "Waa'ee AgroSense",

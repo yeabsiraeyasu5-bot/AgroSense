@@ -112,13 +112,24 @@ export interface TranslationSchema {
       supabaseError: string;
     };
   };
-  howItWorks: {
+   howItWorks: {
     sectionTitle: string;
     sectionSubtitle: string;
     diagramHeading: string;
     steps: readonly WorkflowStepTranslation[];
     architectureNoteTitle: string;
     architectureNoteBody: string;
+    scoreExplanation: {
+      title: string;
+      subtitle: string;
+      highTitle: string;
+      highDescription: string;
+      mediumTitle: string;
+      mediumDescription: string;
+      lowTitle: string;
+      lowDescription: string;
+      disclaimer: string;
+    };
   };
   about: {
     sectionTitle: string;

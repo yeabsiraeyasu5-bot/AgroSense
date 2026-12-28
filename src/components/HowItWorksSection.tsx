@@ -85,6 +85,50 @@ export function HowItWorksSection({t}: HowItWorksSectionProps) {
             {t.howItWorks.architectureNoteBody}
           </p>
         </div>
+                {/* Prediction Score Explanation */}
+        <div className="mt-10 rounded-2xl border border-[#174C35]/10 bg-white p-6 sm:p-8">
+          <div className="max-w-3xl">
+            <h3 className="font-display text-xl font-semibold text-[#174C35]">
+              {t.howItWorks.scoreExplanation.title}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#3B5548]">
+              {t.howItWorks.scoreExplanation.subtitle}
+            </p>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="rounded-xl border border-[#174C35]/10 bg-[#FAFCF8] p-5">
+              <h4 className="font-display text-base font-semibold text-[#174C35]">
+                {t.howItWorks.scoreExplanation.highTitle}
+              </h4>
+              <p className="mt-2 text-sm leading-relaxed text-[#3B5548]">
+                {t.howItWorks.scoreExplanation.highDescription}
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-[#174C35]/10 bg-[#FAFCF8] p-5">
+              <h4 className="font-display text-base font-semibold text-[#174C35]">
+                {t.howItWorks.scoreExplanation.mediumTitle}
+              </h4>
+              <p className="mt-2 text-sm leading-relaxed text-[#3B5548]">
+                {t.howItWorks.scoreExplanation.mediumDescription}
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-[#174C35]/10 bg-[#FAFCF8] p-5">
+              <h4 className="font-display text-base font-semibold text-[#174C35]">
+                {t.howItWorks.scoreExplanation.lowTitle}
+              </h4>
+              <p className="mt-2 text-sm leading-relaxed text-[#3B5548]">
+                {t.howItWorks.scoreExplanation.lowDescription}
+              </p>
+            </div>
+          </div>
+
+          <p className="mt-6 border-t border-[#174C35]/10 pt-4 text-xs leading-relaxed text-[#4C6559]">
+            {t.howItWorks.scoreExplanation.disclaimer}
+          </p>
+        </div>
       </div>
     </section>
   );
