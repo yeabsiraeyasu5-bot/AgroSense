@@ -19,3 +19,20 @@ coverage/
 .env.local
 .env.*
 !.env.example
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Model training temporary files
+*.h5
+*.keras
