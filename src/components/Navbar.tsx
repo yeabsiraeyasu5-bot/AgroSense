@@ -39,17 +39,25 @@ export function Navbar({
   return (
     <header className="sticky top-0 z-40 border-b border-[#174C35]/10 bg-[#FAFCF8]/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Single-line brand wordmark */}
-        <a
-          href="#home"
-          onClick={(e) => {
-            e.preventDefault();
-            handleLinkClick('home');
-          }}
-          className="font-display text-lg font-bold tracking-tight text-[#174C35] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174C35] rounded"
-        >
-          {t.brand}
-        </a>
+        
+   {/* Zone 1: Brand logo and wordmark */}
+    <a
+     href="#home"
+      onClick={(e) => {
+      e.preventDefault();
+      handleLinkClick('home');
+     }}
+     className="flex items-center gap-2 font-display text-lg font-bold tracking-tight text-[#174C35] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#174C35] rounded"
+    >
+     <img
+     src="/agrosense-icon.png"
+     alt=""
+     aria-hidden="true"
+     className="h-9 w-9 object-contain shrink-0"
+   />
+   <span>{t.brand}</span>
+  </a>
+
 
         {/* Zone 2: Single-line navigation links */}
         <nav
