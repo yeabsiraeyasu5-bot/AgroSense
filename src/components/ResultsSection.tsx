@@ -4,11 +4,13 @@ import type {
   EnrichedRecommendation,
   PredictionError,
   PredictionInput,
+  LanguageCode,
 } from '../types/crop';
 import {CropImage} from './CropImage';
 
 interface ResultsSectionProps {
   t: TranslationSchema;
+  language: LanguageCode;
   status: 'idle' | 'loading' | 'success' | 'error';
   recommendations: EnrichedRecommendation[];
   submittedInput: PredictionInput | null;
@@ -57,6 +59,7 @@ function getErrorMessage(t: TranslationSchema, error: PredictionError | null): s
 
 export function ResultsSection({
   t,
+  language,
   status,
   recommendations,
   submittedInput,
@@ -64,6 +67,18 @@ export function ResultsSection({
   onRetry,
   onGoToForm,
 }: ResultsSectionProps) {
+   const getLocalizedCropName = (item: EnrichedRecommendation) => {
+  const info = item.cropInfo;
+
+  const displayName =
+    language === 'am'
+      ? info?.display_name_am ?? info?.display_name
+      : language === 'om'
+        ? info?.display_name_om ?? info?.display_name
+        : info?.display_name;
+
+  return formatCropHeading(item.crop, displayName);
+};
   const renderCropInfoNotice = (item: EnrichedRecommendation) => {
     if (item.lookupStatus === 'supabase_not_configured') {
       return (
@@ -93,13 +108,61 @@ export function ResultsSection({
     const info = item.cropInfo;
     const notice = renderCropInfoNotice(item);
 
-    const rows: {label: string; value: string | null | undefined}[] = [
-      {label: t.results.fields.description, value: info?.description},
-      {label: t.results.fields.phRange, value: info?.ph_range},
-      {label: t.results.fields.temperatureRange, value: info?.temperature_range},
-      {label: t.results.fields.waterRequirements, value: info?.water_requirements},
-      {label: t.results.fields.soilInformation, value: info?.soil_information},
-      {label: t.results.fields.growingTips, value: info?.growing_tips},
+        const rows: {label: string; value: string | null | undefined}[] = [
+      {
+        label: t.results.fields.description,
+        value:
+          language === 'am'
+            ? info?.description_am ?? info?.description
+            : language === 'om'
+              ? info?.description_om ?? info?.description
+              : info?.description,
+      },
+      {
+        label: t.results.fields.phRange,
+        value:
+          language === 'am'
+            ? info?.ph_range_am ?? info?.ph_range
+            : language === 'om'
+              ? info?.ph_range_om ?? info?.ph_range
+              : info?.ph_range,
+      },
+      {
+        label: t.results.fields.temperatureRange,
+        value:
+          language === 'am'
+            ? info?.temperature_range_am ?? info?.temperature_range
+            : language === 'om'
+              ? info?.temperature_range_om ?? info?.temperature_range
+              : info?.temperature_range,
+      },
+      {
+        label: t.results.fields.waterRequirements,
+        value:
+          language === 'am'
+            ? info?.water_requirements_am ?? info?.water_requirements
+            : language === 'om'
+              ? info?.water_requirements_om ?? info?.water_requirements
+              : info?.water_requirements,
+      },
+      {
+        label: t.results.fields.soilInformation,
+        value:
+          language === 'am'
+            ? info?.soil_information_am ?? info?.soil_information
+            : language === 'om'
+              ? info?.soil_information_om ?? info?.soil_information
+              : info?.soil_information,
+      },
+      {
+        label: t.results.fields.growingTips,
+        value:
+          language === 'am'
+            ? info?.growing_tips_am ?? info?.growing_tips
+            : language === 'om'
+              ? info?.growing_tips_om ?? info?.growing_tips
+              : info?.growing_tips,
+      },
     ];
 
     const populatedRows = rows.filter(
@@ -328,10 +391,8 @@ export function ResultsSection({
                 <div className="bg-[#DCE8DD] lg:col-span-5">
                   <CropImage
                     src={topRecommendation.imageUrl}
-                    alt={formatCropHeading(
-                      topRecommendation.crop,
-                      topRecommendation.cropInfo?.display_name
-                    )}
+                    alt={getLocalizedCropName(topRecommendation)}
+                    
                     fallbackAlt={t.results.fallbackImageAlt}
                     cropLabel={topRecommendation.crop}
                     className="h-64 w-full sm:h-80 lg:h-full"
@@ -345,10 +406,7 @@ export function ResultsSection({
                         {t.results.rankLabel} 1 · {t.results.topRankLabel}
                       </p>
                       <h3 className="mt-1 font-display text-3xl font-bold tracking-tight text-[#174C35]">
-                        {formatCropHeading(
-                          topRecommendation.crop,
-                          topRecommendation.cropInfo?.display_name
-                        )}
+                           {getLocalizedCropName(topRecommendation)}
                       </h3>
                       <p className="mt-0.5 font-mono text-xs text-[#5B7065]">
                         {topRecommendation.crop}
@@ -399,7 +457,7 @@ export function ResultsSection({
                     <div className="h-48 w-full bg-[#DCE8DD]">
                       <CropImage
                         src={item.imageUrl}
-                        alt={formatCropHeading(item.crop, item.cropInfo?.display_name)}
+                       alt={getLocalizedCropName(item)}
                         fallbackAlt={t.results.fallbackImageAlt}
                         cropLabel={item.crop}
                         className="h-full w-full"
@@ -413,7 +471,7 @@ export function ResultsSection({
                             {t.results.rankLabel} {item.rank} · {t.results.rankingHeading}
                           </p>
                           <h3 className="mt-1 font-display text-2xl font-bold tracking-tight text-[#174C35]">
-                            {formatCropHeading(item.crop, item.cropInfo?.display_name)}
+                           {getLocalizedCropName(item)}
                           </h3>
                           <p className="mt-0.5 font-mono text-xs text-[#5B7065]">
                             {item.crop}

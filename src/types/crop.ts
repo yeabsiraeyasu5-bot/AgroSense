@@ -52,13 +52,35 @@ export interface PredictionResponse {
 export interface CropInformation {
   id: string | number;
   crop_name: string;
+
   display_name: string | null;
+  display_name_am: string | null;
+  display_name_om: string | null;
+
   description: string | null;
+  description_am: string | null;
+  description_om: string | null;
+
   ph_range: string | null;
+  ph_range_am: string | null;
+  ph_range_om: string | null;
+
   temperature_range: string | null;
+  temperature_range_am: string | null;
+  temperature_range_om: string | null;
+
   water_requirements: string | null;
+  water_requirements_am: string | null;
+  water_requirements_om: string | null;
+
   soil_information: string | null;
+  soil_information_am: string | null;
+  soil_information_om: string | null;
+
   growing_tips: string | null;
+  growing_tips_am: string | null;
+  growing_tips_om: string | null;
+
   image_path: string | null;
 }
 

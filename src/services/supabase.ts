@@ -28,13 +28,35 @@ const CROP_TABLE_NAME = 'crop_information';
 const CROP_SELECT_COLUMNS = [
   'id',
   'crop_name',
+
   'display_name',
+  'display_name_am',
+  'display_name_om',
+
   'description',
+  'description_am',
+  'description_om',
+
   'ph_range',
+  'ph_range_am',
+  'ph_range_om',
+
   'temperature_range',
+  'temperature_range_am',
+  'temperature_range_om',
+
   'water_requirements',
+  'water_requirements_am',
+  'water_requirements_om',
+
   'soil_information',
+  'soil_information_am',
+  'soil_information_om',
+
   'growing_tips',
+  'growing_tips_am',
+  'growing_tips_om',
+
   'image_path',
 ].join(', ');
 

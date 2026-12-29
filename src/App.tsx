@@ -341,6 +341,7 @@ export default function App() {
 
         <ResultsSection
           t={t}
+          language={language}
           status={resultStatus}
           recommendations={recommendations}
           submittedInput={submittedInput}
